@@ -1,0 +1,1463 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="AIGC" content="{&quot;AIGC&quot;:{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;001191440300618839254000000&quot;,&quot;ProduceID&quot;:&quot;art_623b22fb1c0d&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;001191440300618839254000000&quot;,&quot;PropagateID&quot;:&quot;art_623b22fb1c0d&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}}"><meta charset="UTF-8"><meta name="generator" content="kdesign-cosmic-prototype"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通用合同 | 采购合同示例</title><style>
+/* ============================================================
+ * KDesign 苍穹原型样式 — 1.0.0
+ * 纯 CSS 实现，无外部依赖，企业后台桌面端视觉基线
+ * ============================================================ */
+
+:root {
+  --kd-primary: #276ff5;
+  --kd-primary-hover: #1d5ed6;
+  --kd-primary-soft: #eef4ff;
+  --kd-bg-page: #f5f7fa;
+  --kd-bg-panel: #ffffff;
+  --kd-bg-muted: #f8f9fb;
+  --kd-text-primary: #212121;
+  --kd-text-secondary: #666666;
+  --kd-text-tertiary: #999999;
+  --kd-border: #d9d9d9;
+  --kd-divider: #e5e5e5;
+  --kd-success: #00a870;
+  --kd-warning: #ff9914;
+  --kd-danger: #e94c4c;
+  --kd-radius: 2px;
+  --kd-radius-card: 4px;
+  --kd-font-stack: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --kd-topbar-h: 48px;
+  --kd-sidebar-w: 200px;
+  --kd-sidebar-collapsed-w: 56px;
+  --kd-nav-item-h: 40px;
+  --kd-th-h: 40px;
+  --kd-td-h: 44px;
+  --kd-control-h: 32px;
+  --kd-page-pad: 16px;
+  --kd-card-pad: 16px;
+  --kd-field-gap-x: 24px;
+  --kd-field-gap-y: 16px;
+  --kd-card-gap: 12px;
+  --kd-bottom-bar-h: 56px;
+  --kd-max-content: 1680px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--kd-font-stack);
+  font-size: 14px;
+  color: var(--kd-text-primary);
+  background: var(--kd-bg-page);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* === 应用框架 === */
+.kd-topbar {
+  height: var(--kd-topbar-h);
+  background: #001529;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+}
+.kd-topbar-brand {
+  font-size: 16px; font-weight: 600; white-space: nowrap;
+  margin-right: 32px;
+}
+.kd-topbar-nav { display: flex; gap: 24px; }
+.kd-topbar-nav a {
+  color: rgba(255,255,255,.75); text-decoration: none; font-size: 14px;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: color .15s;
+}
+.kd-topbar-nav a:hover, .kd-topbar-nav a.is-active {
+  color: #fff; border-bottom-color: var(--kd-primary);
+}
+.kd-topbar-right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.kd-topbar-right span { color: rgba(255,255,255,.75); font-size: 13px; cursor: pointer; }
+
+.kd-shell {
+  display: flex;
+  padding-top: var(--kd-topbar-h);
+  min-height: 100vh;
+}
+
+/* === 侧栏 === */
+.kd-sidebar {
+  width: var(--kd-sidebar-w);
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid var(--kd-divider);
+  position: fixed;
+  top: var(--kd-topbar-h);
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  z-index: 90;
+  transition: width .2s ease;
+}
+.kd-nav { list-style: none; padding: 8px 0; }
+.kd-nav-group { margin-bottom: 4px; }
+.kd-nav-group-title {
+  font-size: 12px; color: var(--kd-text-tertiary);
+  padding: 8px 20px 4px; text-transform: uppercase; letter-spacing: .5px;
+}
+.kd-nav-item {
+  display: flex; align-items: center;
+  height: var(--kd-nav-item-h);
+  padding: 0 20px; font-size: 14px;
+  color: var(--kd-text-secondary); cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background .12s, color .12s;
+  text-decoration: none;
+}
+.kd-nav-item:hover { background: var(--kd-bg-muted); color: var(--kd-text-primary); }
+.kd-nav-item.is-active {
+  background: var(--kd-primary-soft); color: var(--kd-primary);
+  border-left-color: var(--kd-primary); font-weight: 600;
+}
+.kd-nav-item .kd-nav-arrow {
+  margin-left: auto; font-size: 12px; color: var(--kd-text-tertiary);
+  transition: transform .15s;
+}
+.kd-nav-item.expanded .kd-nav-arrow { transform: rotate(90deg); }
+.kd-nav-children {
+  list-style: none; max-height: 0; overflow: hidden;
+  transition: max-height .2s ease;
+}
+.kd-nav-children.open { max-height: 500px; }
+.kd-nav-children .kd-nav-item { padding-left: 36px; font-size: 13px; height: 36px; }
+
+/* === 主内容区 === */
+.kd-main {
+  flex: 1; min-width: 0;
+  margin-left: var(--kd-sidebar-w);
+  display: flex; flex-direction: column;
+}
+.kd-page {
+  padding: var(--kd-page-pad) var(--kd-page-pad) calc(var(--kd-page-pad) * 2);
+  max-width: var(--kd-max-content);
+  width: 100%;
+  margin: 0 auto;
+}
+.kd-page.has-bottom-bar { padding-bottom: calc(var(--kd-bottom-bar-h) + var(--kd-page-pad) + 24px); }
+
+/* === 面包屑 === */
+.kd-breadcrumb {
+  font-size: 12px; color: var(--kd-text-tertiary);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 4px;
+}
+.kd-breadcrumb span.sep { color: var(--kd-text-tertiary); }
+
+/* === 页面标题区 === */
+.kd-page-head {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+.kd-page-title {
+  font-size: 20px; font-weight: 600; color: var(--kd-text-primary);
+  line-height: 1.3;
+}
+.kd-page-subtitle { font-size: 13px; color: var(--kd-text-tertiary); }
+.kd-page-head-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+/* === 卡片 === */
+.kd-card {
+  background: var(--kd-bg-panel);
+  border-radius: var(--kd-radius-card);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  margin-bottom: var(--kd-card-gap);
+}
+.kd-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--kd-divider);
+}
+.kd-card-title { font-size: 16px; font-weight: 600; color: var(--kd-text-primary); }
+.kd-card-body { padding: var(--kd-card-pad); }
+.kd-card-body.no-pad { padding: 0; }
+
+/* === 查询区 === */
+.kd-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--kd-field-gap-y) var(--kd-field-gap-x);
+}
+.kd-filter-actions {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding-top: 8px; border-top: 1px solid var(--kd-divider); margin-top: 4px;
+}
+
+/* === 表单栅格 === */
+.kd-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kd-field-gap-y) var(--kd-field-gap-x);
+}
+.kd-form-grid.cols-1 { grid-template-columns: 1fr; }
+.kd-form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.kd-form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.kd-form-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.kd-filter-grid.cols-1 { grid-template-columns: 1fr; }
+.kd-filter-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.kd-filter-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.kd-filter-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* === 字段 === */
+.kd-field { display: flex; flex-direction: column; }
+.kd-field.span-full { grid-column: 1 / -1; }
+.kd-field.span-2 { grid-column: span 2; }
+.kd-field.span-3 { grid-column: span 3; }
+.kd-field-label {
+  font-size: 13px; color: var(--kd-text-secondary);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 2px;
+}
+.kd-required { color: var(--kd-danger); margin-right: 2px; font-weight: normal; }
+.kd-field-hint { font-size: 12px; color: var(--kd-text-tertiary); margin-top: 4px; }
+.kd-field-error { font-size: 12px; color: var(--kd-danger); margin-top: 4px; }
+.has-error .kd-control { border-color: var(--kd-danger); }
+
+/* === 控件 === */
+.kd-control {
+  height: var(--kd-control-h); padding: 0 12px;
+  border: 1px solid var(--kd-border); border-radius: var(--kd-radius);
+  font-size: 14px; color: var(--kd-text-primary); background: var(--kd-bg-panel);
+  display: flex; align-items: center; gap: 8px; cursor: text;
+  transition: border-color .15s, box-shadow .15s;
+}
+.kd-control:hover { border-color: var(--kd-primary); }
+.kd-control:focus-within { border-color: var(--kd-primary); box-shadow: 0 0 0 2px rgba(39,111,245,.12); }
+.kd-control.disabled, .kd-control[aria-disabled="true"] {
+  background: var(--kd-bg-muted); color: var(--kd-text-tertiary); cursor: not-allowed; border-color: var(--kd-divider);
+}
+.kd-control input, .kd-control select {
+  border: none; outline: none; background: transparent;
+  font-size: 14px; color: inherit; width: 100%; height: 100%;
+  font-family: var(--kd-font-stack);
+}
+.kd-control input::placeholder { color: var(--kd-text-tertiary); }
+.kd-control.kd-select { cursor: pointer; position: relative; }
+.kd-control.kd-select::after {
+  content: "▾"; color: var(--kd-text-tertiary); font-size: 12px; margin-left: auto;
+}
+.kd-control.kd-select select { cursor: pointer; appearance: none; -webkit-appearance: none; padding-right: 20px; }
+.kd-control.kd-textarea { height: auto; min-height: 72px; align-items: flex-start; padding: 8px 12px; }
+.kd-control.kd-textarea textarea {
+  border: none; outline: none; background: transparent; resize: vertical;
+  font-size: 14px; width: 100%; min-height: 56px; font-family: var(--kd-font-stack); color: inherit;
+}
+.kd-control.kd-readonly {
+  background: var(--kd-bg-muted); border-color: transparent; cursor: default;
+  height: auto; min-height: 32px; padding: 4px 12px;
+}
+.kd-control.kd-picker { cursor: pointer; }
+.kd-control.kd-picker::after {
+  content: "⋯"; color: var(--kd-text-tertiary); font-size: 14px; margin-left: auto; line-height: 1;
+}
+.kd-control.kd-amount, .kd-control.kd-number { justify-content: flex-end; }
+.kd-control.kd-amount input, .kd-control.kd-number input { text-align: right; }
+.kd-control .kd-unit { color: var(--kd-text-tertiary); font-size: 13px; margin-left: 4px; }
+.kd-control.kd-date-range { gap: 8px; }
+.kd-control.kd-date-range .kd-range-sep { color: var(--kd-text-tertiary); font-size: 13px; }
+
+/* === 只读值 === */
+.kd-readonly-value {
+  font-size: 14px; color: var(--kd-text-primary);
+  padding: 4px 0; line-height: 1.6; word-break: break-word;
+}
+.kd-readonly-value.long-text { white-space: pre-wrap; min-height: 32px; }
+
+/* === 选项行 === */
+.kd-option-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; min-height: 32px; }
+.kd-option-row label {
+  display: flex; align-items: center; gap: 6px; font-size: 14px;
+  color: var(--kd-text-primary); cursor: pointer;
+}
+.kd-option-row input[type="checkbox"], .kd-option-row input[type="radio"] {
+  width: 16px; height: 16px; accent-color: var(--kd-primary); cursor: pointer;
+}
+
+/* === 开关 === */
+.kd-switch {
+  display: inline-flex; align-items: center; cursor: pointer; gap: 8px;
+}
+.kd-switch .kd-switch-track {
+  width: 36px; height: 20px; border-radius: 10px;
+  background: var(--kd-border); position: relative; transition: background .15s;
+}
+.kd-switch .kd-switch-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+.kd-switch input { display: none; }
+.kd-switch input:checked + .kd-switch-track { background: var(--kd-primary); }
+.kd-switch input:checked + .kd-switch-track::after { left: 18px; }
+
+/* === 上传 === */
+.kd-upload {
+  border: 1px dashed var(--kd-border); border-radius: var(--kd-radius);
+  padding: 24px; text-align: center; color: var(--kd-text-tertiary);
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+.kd-upload:hover { border-color: var(--kd-primary); background: var(--kd-primary-soft); }
+.kd-upload-icon { font-size: 24px; margin-bottom: 8px; }
+.kd-attachment-list { display: flex; flex-direction: column; gap: 8px; }
+.kd-attachment-item {
+  display: flex; align-items: center; gap: 8px; font-size: 13px;
+  color: var(--kd-text-secondary); padding: 8px 12px;
+  background: var(--kd-bg-muted); border-radius: var(--kd-radius);
+}
+.kd-attachment-item .kd-file-name { color: var(--kd-primary); }
+
+/* === 按钮 === */
+.kd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: var(--kd-control-h); padding: 0 16px;
+  font-size: 14px; font-family: var(--kd-font-stack); cursor: pointer;
+  border: 1px solid var(--kd-border); border-radius: var(--kd-radius);
+  background: var(--kd-bg-panel); color: var(--kd-text-primary);
+  transition: all .12s; white-space: nowrap; text-decoration: none;
+}
+.kd-btn:hover { border-color: var(--kd-primary); color: var(--kd-primary); }
+.kd-btn:disabled { color: var(--kd-text-tertiary); border-color: var(--kd-divider); cursor: not-allowed; background: var(--kd-bg-muted); }
+.kd-btn-primary {
+  background: var(--kd-primary); border-color: var(--kd-primary); color: #fff;
+}
+.kd-btn-primary:hover { background: var(--kd-primary-hover); border-color: var(--kd-primary-hover); color: #fff; }
+.kd-btn-primary:disabled { background: var(--kd-divider); border-color: var(--kd-divider); color: #fff; }
+.kd-btn-text { border-color: transparent; background: transparent; color: var(--kd-primary); padding: 0 8px; }
+.kd-btn-text:hover { color: var(--kd-primary-hover); background: var(--kd-primary-soft); }
+.kd-btn-danger { background: var(--kd-danger); border-color: var(--kd-danger); color: #fff; }
+.kd-btn-danger:hover { opacity: .85; color: #fff; }
+.kd-btn-danger:disabled { background: var(--kd-divider); border-color: var(--kd-divider); color: #fff; }
+.kd-btn-sm { height: 28px; padding: 0 10px; font-size: 13px; }
+
+/* === 工具栏 === */
+.kd-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; gap: 8px; flex-wrap: wrap;
+}
+.kd-toolbar-left, .kd-toolbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* === 页签 === */
+.kd-tabs {
+  display: flex; gap: 0; border-bottom: 1px solid var(--kd-divider);
+  margin-bottom: 16px; overflow-x: auto;
+}
+.kd-tab {
+  padding: 8px 16px; font-size: 14px; color: var(--kd-text-secondary);
+  cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
+  transition: color .12s; background: none; border-top: none; border-left: none; border-right: none;
+  font-family: var(--kd-font-stack);
+}
+.kd-tab:hover { color: var(--kd-primary); }
+.kd-tab.is-active { color: var(--kd-primary); border-bottom-color: var(--kd-primary); font-weight: 600; }
+
+/* === 步骤条 === */
+.kd-steps {
+  display: flex; align-items: flex-start; margin-bottom: 24px; padding: 20px 0;
+  overflow-x: auto;
+}
+.kd-step { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.kd-step-num {
+  width: 28px; height: 28px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-size: 13px; font-weight: 600;
+  border: 2px solid var(--kd-border); color: var(--kd-text-tertiary); flex-shrink: 0;
+}
+.kd-step.done .kd-step-num { background: var(--kd-success); border-color: var(--kd-success); color: #fff; }
+.kd-step.current .kd-step-num { background: var(--kd-primary); border-color: var(--kd-primary); color: #fff; }
+.kd-step-label { font-size: 14px; color: var(--kd-text-secondary); }
+.kd-step.done .kd-step-label { color: var(--kd-text-primary); }
+.kd-step.current .kd-step-label { color: var(--kd-primary); font-weight: 600; }
+.kd-step-line { flex: 1; height: 2px; background: var(--kd-divider); margin: 0 8px; min-width: 40px; }
+.kd-step.done + .kd-step-line { background: var(--kd-success); }
+
+/* === 表格 === */
+.kd-table-wrap { overflow-x: auto; border-radius: var(--kd-radius); }
+.kd-table {
+  width: 100%; border-collapse: collapse; font-size: 14px;
+}
+.kd-table thead th {
+  background: var(--kd-bg-muted); height: var(--kd-th-h);
+  text-align: left; padding: 0 12px; font-weight: 600; color: var(--kd-text-secondary);
+  border-bottom: 1px solid var(--kd-divider); white-space: nowrap;
+  position: sticky; top: 0; z-index: 1;
+}
+.kd-table tbody td {
+  height: var(--kd-td-h); padding: 0 12px;
+  border-bottom: 1px solid var(--kd-divider); color: var(--kd-text-primary);
+}
+.kd-table tbody tr:hover { background: var(--kd-bg-muted); }
+.kd-table .align-left { text-align: left; }
+.kd-table .align-center { text-align: center; }
+.kd-table .align-right { text-align: right; }
+.kd-table .col-actions { white-space: nowrap; display: flex; gap: 8px; align-items: center; }
+.kd-table .col-actions a, .kd-table .col-actions button {
+  font-size: 13px; color: var(--kd-primary); text-decoration: none;
+  cursor: pointer; background: none; border: none; font-family: var(--kd-font-stack);
+}
+.kd-table .col-actions a:hover, .kd-table .col-actions button:hover { color: var(--kd-primary-hover); text-decoration: underline; }
+.kd-table input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--kd-primary); cursor: pointer; }
+.kd-table .kd-cell-editable { height: 28px; }
+
+/* === 状态标签 === */
+.kd-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 10px; font-size: 12px; border-radius: 2px;
+  border: 1px solid var(--kd-divider); color: var(--kd-text-secondary);
+  white-space: nowrap;
+}
+.kd-tag-success { background: rgba(0,168,112,.08); color: var(--kd-success); border-color: rgba(0,168,112,.2); }
+.kd-tag-warning { background: rgba(255,153,20,.08); color: var(--kd-warning); border-color: rgba(255,153,20,.2); }
+.kd-tag-danger { background: rgba(233,76,76,.08); color: var(--kd-danger); border-color: rgba(233,76,76,.2); }
+.kd-tag-processing { background: var(--kd-primary-soft); color: var(--kd-primary); border-color: rgba(39,111,245,.2); }
+.kd-tag-default { background: var(--kd-bg-muted); color: var(--kd-text-secondary); }
+
+/* === 分页 === */
+.kd-pagination {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: 12px 0; flex-wrap: wrap;
+}
+.kd-pagination .kd-page-info { font-size: 13px; color: var(--kd-text-tertiary); margin-right: auto; }
+.kd-page-btn {
+  min-width: 32px; height: 32px; padding: 0 8px;
+  border: 1px solid var(--kd-border); border-radius: var(--kd-radius);
+  background: var(--kd-bg-panel); cursor: pointer; font-size: 14px;
+  color: var(--kd-text-primary); transition: all .12s; font-family: var(--kd-font-stack);
+}
+.kd-page-btn:hover { border-color: var(--kd-primary); color: var(--kd-primary); }
+.kd-page-btn.is-active { background: var(--kd-primary); border-color: var(--kd-primary); color: #fff; }
+.kd-page-btn:disabled { color: var(--kd-text-tertiary); cursor: not-allowed; border-color: var(--kd-divider); }
+
+/* === 指标卡 === */
+.kd-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.kd-metric {
+  background: var(--kd-bg-panel); border-radius: var(--kd-radius-card);
+  padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.kd-metric-label { font-size: 13px; color: var(--kd-text-secondary); }
+.kd-metric-value { font-size: 24px; font-weight: 600; color: var(--kd-text-primary); line-height: 1.2; }
+.kd-metric-unit { font-size: 14px; font-weight: normal; color: var(--kd-text-tertiary); margin-left: 4px; }
+.kd-metric-trend { font-size: 12px; display: flex; align-items: center; gap: 4px; }
+.kd-metric-trend.up { color: var(--kd-success); }
+.kd-metric-trend.down { color: var(--kd-danger); }
+.kd-metric-trend.flat { color: var(--kd-text-tertiary); }
+
+/* === 图表占位 === */
+.kd-chart {
+  background: var(--kd-bg-panel); border-radius: var(--kd-radius-card);
+  padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06); margin-bottom: 12px;
+}
+.kd-chart-title { font-size: 14px; font-weight: 600; color: var(--kd-text-primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.kd-chart-meta { font-size: 12px; color: var(--kd-text-tertiary); font-weight: normal; }
+.kd-chart-bar-container { display: flex; align-items: flex-end; gap: 12px; height: 200px; padding: 16px 0 8px; border-bottom: 1px solid var(--kd-divider); }
+.kd-chart-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.kd-chart-bar { width: 100%; max-width: 40px; background: var(--kd-primary); border-radius: 2px 2px 0 0; min-height: 4px; transition: opacity .15s; position: relative; }
+.kd-chart-bar:hover { opacity: .8; }
+.kd-chart-bar-value { font-size: 11px; color: var(--kd-text-secondary); position: absolute; top: -18px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.kd-chart-bar-label { font-size: 12px; color: var(--kd-text-tertiary); }
+.kd-chart-line-svg { width: 100%; height: 200px; display: block; }
+.kd-chart-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.kd-chart-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--kd-text-secondary); }
+.kd-chart-legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+.kd-chart-donut { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 16px 0; }
+.kd-chart-donut-legend { display: flex; flex-direction: column; gap: 8px; }
+
+/* === 时间线 === */
+.kd-timeline { display: flex; flex-direction: column; gap: 0; padding-left: 8px; }
+.kd-timeline-item {
+  display: flex; gap: 12px; padding-bottom: 24px; position: relative;
+}
+.kd-timeline-item::before {
+  content: ""; position: absolute; left: 5px; top: 12px; bottom: 0;
+  width: 2px; background: var(--kd-divider);
+}
+.kd-timeline-item:last-child::before { display: none; }
+.kd-timeline-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+  margin-top: 4px; background: var(--kd-border); position: relative; z-index: 1;
+}
+.kd-timeline-item.done .kd-timeline-dot { background: var(--kd-success); }
+.kd-timeline-item.current .kd-timeline-dot {
+  background: var(--kd-primary); box-shadow: 0 0 0 4px var(--kd-primary-soft);
+}
+.kd-timeline-body { flex: 1; }
+.kd-timeline-label { font-size: 14px; font-weight: 600; color: var(--kd-text-primary); }
+.kd-timeline-item.current .kd-timeline-label { color: var(--kd-primary); }
+.kd-timeline-value { font-size: 13px; color: var(--kd-text-secondary); margin-top: 4px; }
+
+/* === 弹窗 === */
+.kd-dialog-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  z-index: 1000; display: none; align-items: center; justify-content: center;
+}
+.kd-dialog-backdrop.open { display: flex; }
+.kd-dialog {
+  background: var(--kd-bg-panel); border-radius: var(--kd-radius-card);
+  box-shadow: 0 8px 32px rgba(0,0,0,.18); min-width: 360px; max-width: 90vw;
+  max-height: 80vh; display: flex; flex-direction: column; overflow: hidden;
+}
+.kd-dialog-head {
+  padding: 16px 20px; border-bottom: 1px solid var(--kd-divider);
+  font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+}
+.kd-dialog-close {
+  cursor: pointer; font-size: 18px; color: var(--kd-text-tertiary);
+  background: none; border: none; line-height: 1; font-family: var(--kd-font-stack);
+}
+.kd-dialog-close:hover { color: var(--kd-text-primary); }
+.kd-dialog-body { padding: 20px; font-size: 14px; color: var(--kd-text-primary); flex: 1; overflow-y: auto; }
+.kd-dialog-foot {
+  padding: 12px 20px; border-top: 1px solid var(--kd-divider);
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+
+/* === Toast === */
+.kd-toast {
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+  background: #333; color: #fff; padding: 10px 20px; border-radius: var(--kd-radius);
+  font-size: 14px; z-index: 2000; opacity: 0; pointer-events: none;
+  transition: opacity .2s, top .2s; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.kd-toast.show { opacity: 1; top: 72px; }
+
+/* === 底部操作栏 === */
+.kd-bottom-actions {
+  position: fixed; bottom: 0; left: var(--kd-sidebar-w); right: 0;
+  height: var(--kd-bottom-bar-h); background: var(--kd-bg-panel);
+  border-top: 1px solid var(--kd-divider); display: flex;
+  align-items: center; justify-content: center; gap: 12px;
+  padding: 0 20px; z-index: 80; box-shadow: 0 -2px 8px rgba(0,0,0,.06);
+}
+
+/* === 假设标记 === */
+.kd-assumption-badge {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-size: 11px; color: var(--kd-warning); margin-left: 4px; cursor: help;
+  border: 1px solid rgba(255,153,20,.3); border-radius: 2px; padding: 0 4px;
+  vertical-align: middle;
+}
+
+/* === 空状态 === */
+.kd-empty {
+  text-align: center; padding: 48px 16px; color: var(--kd-text-tertiary);
+}
+.kd-empty-icon { font-size: 40px; margin-bottom: 12px; opacity: .5; }
+.kd-empty-text { font-size: 14px; margin-bottom: 12px; }
+
+/* === 响应式 === */
+@media (max-width: 1440px) {
+  .kd-metrics { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1280px) {
+  .kd-filter-grid { grid-template-columns: repeat(2, 1fr); }
+  .kd-form-grid { grid-template-columns: repeat(2, 1fr); }
+  .kd-metrics { grid-template-columns: repeat(2, 1fr); }
+  .kd-field.span-3 { grid-column: span 2; }
+}
+@media (max-width: 960px) {
+  .kd-sidebar { width: var(--kd-sidebar-collapsed-w); }
+  .kd-sidebar .kd-nav-item span:not(.kd-nav-arrow) { display: none; }
+  .kd-sidebar .kd-nav-group-title { display: none; }
+  .kd-main { margin-left: var(--kd-sidebar-collapsed-w); }
+  .kd-bottom-actions { left: var(--kd-sidebar-collapsed-w); }
+  .kd-filter-grid { grid-template-columns: 1fr; }
+  .kd-form-grid { grid-template-columns: 1fr; }
+  .kd-field.span-2, .kd-field.span-3 { grid-column: span 1; }
+  .kd-metrics { grid-template-columns: 1fr; }
+}
+
+/* === 打印 === */
+@media print {
+  .kd-topbar, .kd-sidebar, .kd-bottom-actions, .kd-toolbar, .kd-pagination, .kd-dialog-backdrop { display: none !important; }
+  .kd-main { margin-left: 0; }
+}
+</style><style>
+
+/* ==== 合同云·合同签订 复刻扩展（基于 KDesign Token） ==== */
+html, body { height: 100%; overflow: hidden; }
+.kd-shell { height: 100vh; min-height: 0; overflow: hidden; }
+.kd-main { margin-left: 44px !important; overflow: hidden; }
+
+/* 顶栏（复刻截图：白底 + 金蝶 Logo + 应用导航） */
+.kd-topbar.cx-topbar {
+  background: var(--kd-bg-panel); color: var(--kd-text-primary);
+  border-bottom: 1px solid var(--kd-divider); padding: 0 16px; z-index: 100;
+}
+.cx-topbar-left { display: flex; align-items: center; gap: 20px; }
+.cx-logo { display: flex; align-items: center; }
+.cx-logo-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 26px; border-radius: 3px; background: var(--kd-primary);
+  color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+}
+.cx-app-menu { display: flex; align-items: stretch; height: var(--kd-topbar-h); }
+.cx-app-item {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 14px;
+  font-size: 14px; color: var(--kd-text-secondary); background: none;
+  border: none; border-bottom: 2px solid transparent; cursor: pointer;
+  font-family: var(--kd-font-stack);
+}
+.cx-app-item:hover { color: var(--kd-primary); }
+.cx-app-item.is-active { color: var(--kd-primary); border-bottom-color: var(--kd-primary); font-weight: 600; }
+.cx-topbar-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.cx-topbar-icon {
+  position: relative; width: 32px; height: 32px; display: flex; align-items: center;
+  justify-content: center; background: none; border: none; border-radius: 4px;
+  color: var(--kd-text-secondary); cursor: pointer;
+}
+.cx-topbar-icon:hover { background: var(--kd-bg-muted); color: var(--kd-primary); }
+.cx-top-badge {
+  position: absolute; top: 1px; right: -2px; min-width: 15px; height: 15px;
+  padding: 0 3px; border-radius: 8px; background: var(--kd-danger); color: #fff;
+  font-size: 10px; line-height: 15px; text-align: center; font-style: normal;
+}
+.cx-topbar-coc {
+  font-size: 12px; color: var(--kd-primary); border: 1px solid var(--kd-primary);
+  padding: 2px 10px; border-radius: 12px; background: none; cursor: pointer;
+}
+.cx-avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--kd-success);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+}
+
+/* 左侧深色图标栏 */
+.kd-sidebar.cx-rail {
+  width: 44px !important; background: #1f2733; border-right: none;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 10px; gap: 6px; overflow: hidden;
+}
+.cx-rail-btn {
+  width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  background: none; border: none; border-radius: 4px; color: rgba(255,255,255,.72); cursor: pointer;
+}
+.cx-rail-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+.cx-rail-btn.is-active { background: var(--kd-primary); color: #fff; }
+
+/* 页面骨架：左右分栏 */
+.kd-page.contract-page {
+  padding: 12px 16px; max-width: none; width: 100%; margin: 0;
+  height: 100%; display: flex; flex-direction: column; overflow: hidden;
+}
+.kd-page.contract-page .kd-page-head {
+  margin-bottom: 10px; flex-shrink: 0; padding-top: 2px;
+  flex-direction: column; align-items: flex-start; gap: 10px;
+}
+.kd-page.contract-page .kd-page-head > div:first-child {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.kd-page.contract-page .kd-page-head-actions { margin-left: 0; }
+.cx-split { flex: 1 1 auto; min-height: 0; display: flex; gap: 12px; }
+
+/* 左侧编辑器 */
+.cx-editor {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;
+  background: var(--kd-bg-panel); border: 1px solid var(--kd-divider);
+  border-radius: var(--kd-radius-card); overflow: hidden;
+}
+.cx-doc-menubar {
+  display: flex; align-items: center; gap: 2px; padding: 0 12px;
+  height: 40px; border-bottom: 1px solid var(--kd-divider); flex-shrink: 0;
+}
+.cx-menu-item {
+  height: 40px; padding: 0 12px; font-size: 14px; color: var(--kd-text-secondary);
+  background: none; border: none; border-bottom: 2px solid transparent;
+  cursor: pointer; font-family: var(--kd-font-stack);
+}
+.cx-menu-item:hover { color: var(--kd-primary); }
+.cx-menu-item.is-active { color: var(--kd-primary); border-bottom-color: var(--kd-primary); font-weight: 600; }
+.cx-menubar-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.cx-mb-icon {
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  background: none; border: none; border-radius: 50%; color: var(--kd-text-tertiary); cursor: pointer;
+}
+.cx-mb-icon:hover { background: var(--kd-bg-muted); color: var(--kd-primary); }
+.cx-mb-ok { color: var(--kd-success); }
+
+.cx-doc-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  padding: 6px 12px; border-bottom: 1px solid var(--kd-divider);
+  background: #fafbfc; flex-shrink: 0;
+}
+.cx-tb {
+  height: 26px; min-width: 26px; padding: 0 5px; font-size: 13px; border: 1px solid transparent;
+  background: none; border-radius: 2px; color: var(--kd-text-primary); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--kd-font-stack); font-variant-ligatures: none;
+}
+.cx-tb:hover { background: var(--kd-primary-soft); }
+.cx-tb-text { font-size: 12px; padding: 0 6px; }
+.cx-tb-b { font-weight: 700; }
+.cx-tb-i { font-style: italic; font-family: Georgia, serif; }
+.cx-tb-u { text-decoration: underline; }
+.cx-tb-s { text-decoration: line-through; }
+.cx-tb-color { position: relative; font-weight: 700; }
+.cx-color-bar { position: absolute; left: 4px; right: 4px; bottom: 3px; height: 3px;
+  background: var(--kd-danger); border-radius: 1px; }
+.cx-tb-sep { width: 1px; height: 18px; background: var(--kd-divider); margin: 0 5px; flex-shrink: 0; }
+.cx-tb-select {
+  height: 26px; font-size: 12px; border: 1px solid var(--kd-border); border-radius: 2px;
+  padding: 0 4px; background: #fff; color: var(--kd-text-primary); outline: none; cursor: pointer;
+}
+.cx-tb-size { width: 56px; }
+
+.cx-doc-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; background: var(--kd-bg-page); }
+.cx-doc-page {
+  background: #fff; max-width: 800px; margin: 20px auto 80px; padding: 56px 64px;
+  min-height: 860px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  font-family: "SimSun", "Songti SC", "STSong", serif; font-size: 15px; line-height: 2; color: #262626;
+}
+.cx-doc-title { text-align: center; font-size: 22px; font-weight: 700; margin-bottom: 36px; letter-spacing: 2px; }
+.cx-doc-p { margin: 2px 0; text-indent: 2em; }
+.cx-doc-h2 { font-size: 16px; font-weight: 700; margin: 28px 0 6px; }
+.cx-doc-ellipsis { color: var(--kd-text-tertiary); text-align: center; margin: 18px 0; letter-spacing: 2px; }
+.cx-flash { animation: cxFlash 1.8s ease; border-radius: 2px; }
+@keyframes cxFlash { 0%, 60% { background: rgba(255, 153, 20, .28); } 100% { background: transparent; } }
+.cx-revise-new { color: var(--kd-success); font-weight: 700; background: rgba(0,168,112,.09); border-radius: 2px; padding: 0 2px; }
+
+.cx-doc-statusbar {
+  flex-shrink: 0; height: 28px; display: flex; align-items: center; gap: 14px;
+  padding: 0 12px; border-top: 1px solid var(--kd-divider); background: var(--kd-bg-muted);
+  font-size: 12px; color: var(--kd-text-secondary);
+}
+.cx-zoom { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.cx-zoom-btn {
+  width: 20px; height: 20px; border: 1px solid var(--kd-border); background: #fff;
+  border-radius: 2px; font-size: 13px; line-height: 1; color: var(--kd-text-secondary); cursor: pointer;
+}
+.cx-zoom-btn:hover { color: var(--kd-primary); border-color: var(--kd-primary); }
+
+/* 右侧面板 */
+.cx-side {
+  flex: 0 0 40%; width: 40%; min-width: 0; position: relative;
+  display: flex; flex-direction: column; background: var(--kd-bg-panel);
+  border: 1px solid var(--kd-divider); border-radius: var(--kd-radius-card); overflow: hidden;
+}
+.cx-side .kd-tabs { margin: 0; padding: 0 8px; border-bottom: 1px solid var(--kd-divider); flex-shrink: 0; }
+.cx-side .kd-tab { padding: 9px 12px; font-size: 13px; }
+.cx-tab-ai.cx-tab-in { animation: cxTabIn 1.2s ease; }
+@keyframes cxTabIn { 0%, 50% { background: var(--kd-primary-soft); } 100% { background: transparent; } }
+.cx-side-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px; }
+.cx-side-body .kd-card { margin-bottom: 12px; }
+
+/* 基本信息折叠卡片 */
+.cx-collapse .kd-card-head { cursor: pointer; user-select: none; }
+.cx-collapse .kd-card-title { display: flex; align-items: center; gap: 6px; }
+.cx-chev { color: var(--kd-text-tertiary); transition: transform .15s; }
+.cx-collapse:not(.is-open) .cx-chev { transform: rotate(-90deg); }
+.cx-collapse:not(.is-open) .kd-card-body { display: none; }
+.cx-locate-btn {
+  margin-left: 2px; width: 20px; height: 20px; display: inline-flex; align-items: center;
+  justify-content: center; background: none; border: none; border-radius: 2px;
+  color: var(--kd-primary); cursor: pointer; vertical-align: -4px;
+}
+.cx-locate-btn:hover { background: var(--kd-primary-soft); }
+
+/* 智能操作下拉菜单 */
+.cx-menu-wrap { position: relative; display: inline-flex; }
+.cx-dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 148px;
+  background: #fff; border: 1px solid var(--kd-divider); border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12); padding: 4px; display: none; z-index: 60;
+}
+.cx-menu-wrap.open .cx-dropdown { display: block; }
+.cx-dropdown-item {
+  display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px 12px;
+  font-size: 13px; background: none; border: none; border-radius: 2px;
+  cursor: pointer; color: var(--kd-text-primary); text-align: left; font-family: var(--kd-font-stack);
+}
+.cx-dropdown-item:hover { background: var(--kd-primary-soft); }
+.cx-dropdown-main { color: var(--kd-primary); font-weight: 600; }
+
+/* 智能审查：文件来源行（REQ-SRC-01~03） */
+.cx-src-row {
+  display: flex; align-items: center; gap: 8px; padding: 4px 4px 12px;
+  border-bottom: 1px solid var(--kd-divider); margin-bottom: 10px;
+}
+.cx-src-select { position: relative; flex: 1 1 auto; min-width: 0; }
+.cx-src-trigger {
+  display: flex; align-items: center; gap: 6px; width: 100%; height: 26px;
+  padding: 0 4px 0 10px; background: #fff; border: 1px solid var(--kd-border);
+  border-radius: 4px; cursor: pointer; font-family: var(--kd-font-stack);
+}
+.cx-src-trigger:hover { border-color: var(--kd-primary); }
+.cx-src-name {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; font-size: 12px; color: var(--kd-text-primary); text-align: left;
+}
+.cx-src-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--kd-danger); display: none; }
+.cx-src-dot.is-on { display: block; }
+.cx-src-caret { flex: 0 0 auto; color: var(--kd-text-tertiary); transition: transform .15s; }
+.cx-src-select.is-open .cx-src-caret { transform: rotate(180deg); }
+.cx-src-menu {
+  display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 60;
+  background: #fff; border: 1px solid var(--kd-divider); border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12); padding: 4px; max-height: 224px; overflow-y: auto;
+}
+.cx-src-select.is-open .cx-src-menu { display: block; }
+.cx-src-opt {
+  display: flex; width: 100%; align-items: center; gap: 8px; padding: 7px 8px;
+  background: none; border: none; border-radius: 2px; cursor: pointer;
+  font-family: var(--kd-font-stack); text-align: left;
+}
+.cx-src-opt:hover { background: var(--kd-bg-muted); }
+.cx-src-opt.is-current { background: var(--kd-primary-soft); }
+.cx-src-opt-check { flex: 0 0 14px; width: 14px; display: none; align-items: center; justify-content: center; color: var(--kd-primary); }
+.cx-src-opt-check.is-on { display: inline-flex; }
+.cx-src-opt-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--kd-danger); display: none; }
+.cx-src-opt-dot.is-on { display: inline-block; }
+.cx-src-opt-name {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; font-size: 12px; color: var(--kd-text-primary);
+}
+.cx-src-opt-count { flex: 0 0 auto; font-size: 12px; }
+.cx-src-opt-count.is-red { color: var(--kd-danger); font-weight: 600; }
+.cx-src-opt-count.is-read { color: var(--kd-text-tertiary); font-weight: 400; }
+
+/* 智能审查：风险归属行（REQ-RISK-01） */
+.cx-attr-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 4px 12px;
+  border-bottom: 1px solid var(--kd-divider); margin-bottom: 10px;
+}
+.cx-attr-tag {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px;
+  border: 1px solid var(--kd-border); border-radius: 2px; background: #fff;
+  font-size: 12px; color: var(--kd-text-secondary);
+}
+
+/* 智能审查：汇总条 */
+.cx-review-summary {
+  display: flex; align-items: center; gap: 8px; padding: 4px 4px 12px;
+  border-bottom: 1px solid var(--kd-divider); margin-bottom: 10px;
+}
+.cx-review-sum-label { font-size: 13px; font-weight: 600; color: var(--kd-text-primary); }
+.cx-badge {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 10px;
+  border-radius: 11px; font-size: 12px; color: #fff; font-weight: 500;
+}
+.cx-badge-danger { background: var(--kd-danger); }
+.cx-badge-success { background: var(--kd-success); }
+.cx-link-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
+  color: var(--kd-primary); background: none; border: none; font-size: 12px;
+  cursor: pointer; font-family: var(--kd-font-stack);
+}
+.cx-link-btn:hover { text-decoration: underline; }
+
+/* 智能审查：分类列表 */
+.cx-cat {
+  border: 1px solid var(--kd-divider); border-radius: var(--kd-radius-card);
+  margin-bottom: 8px; background: #fff; overflow: hidden;
+}
+.cx-cat-head {
+  width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  background: none; border: none; cursor: pointer; font-family: var(--kd-font-stack);
+}
+.cx-cat-head:hover { background: var(--kd-bg-muted); }
+.cx-cat-diamond {
+  width: 8px; height: 8px; background: var(--kd-primary); transform: rotate(45deg);
+  flex-shrink: 0; border-radius: 1px;
+}
+.cx-cat-name { font-size: 14px; color: var(--kd-text-primary); font-weight: 500; }
+.cx-cat-counts { margin-left: auto; font-size: 12px; color: var(--kd-text-tertiary); display: inline-flex; gap: 4px; align-items: center; }
+.cx-cat-counts .is-risk { color: var(--kd-danger); font-style: normal; }
+.cx-cat-counts .is-pass { color: var(--kd-success); font-style: normal; }
+.cx-cat-counts i { font-style: normal; color: var(--kd-divider); }
+.cx-cat-chev { color: var(--kd-text-tertiary); flex-shrink: 0; transition: transform .15s; }
+.cx-cat:not(.is-open) .cx-cat-chev { transform: rotate(-90deg); }
+.cx-cat-body { display: none; border-top: 1px solid var(--kd-divider); padding: 2px 12px 12px; }
+.cx-cat.is-open .cx-cat-body { display: block; }
+.cx-cat-empty { padding: 14px 4px; font-size: 12px; color: var(--kd-text-tertiary); text-align: center; }
+
+/* 智能审查：二级审查项 */
+.cx-item {
+  border: 1px solid var(--kd-divider); border-radius: var(--kd-radius-card);
+  margin: 10px 0 0; background: #fff;
+}
+.cx-item-risk { border-left: 3px solid var(--kd-danger); }
+.cx-item-pass { border-left: 3px solid var(--kd-success); }
+.cx-item-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px; gap: 8px;
+}
+.cx-item-title { font-size: 13px; font-weight: 600; }
+.cx-item-title.is-risk { color: var(--kd-danger); }
+.cx-item-title.is-pass { color: var(--kd-success); }
+.cx-item-pager { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--kd-text-tertiary); flex-shrink: 0; }
+.cx-pg-btn {
+  width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--kd-border); background: #fff; border-radius: 2px;
+  font-size: 12px; color: var(--kd-text-secondary); cursor: pointer; line-height: 1;
+}
+.cx-pg-btn:hover { color: var(--kd-primary); border-color: var(--kd-primary); }
+.cx-item-body { padding: 4px 12px 12px; }
+.cx-item-placeholder-body { padding: 12px; font-size: 12px; color: var(--kd-text-tertiary); }
+.cx-kv { margin-bottom: 8px; }
+.cx-kv label { display: block; font-size: 12px; color: var(--kd-text-tertiary); margin-bottom: 3px; }
+.cx-kv-head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.cx-kv-head label { flex: 1 1 auto; margin-bottom: 0; }
+.cx-kv-head .cx-btn-revise { flex: 0 0 auto; }
+.cx-kv-text {
+  font-size: 12px; color: var(--kd-text-primary); line-height: 1.7;
+  background: var(--kd-bg-muted); padding: 7px 9px; border-radius: 2px;
+}
+.cx-clause { cursor: pointer; }
+.cx-clause:hover { background: var(--kd-primary-soft); }
+.cx-kv-revision { background: rgba(39,111,245,.06); border-left: 2px solid var(--kd-primary); }
+.cx-btn-revise {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 26px; padding: 0 14px; background: var(--kd-primary); color: #fff;
+  border: none; border-radius: 2px; font-size: 12px; cursor: pointer; font-family: var(--kd-font-stack);
+}
+.cx-btn-revise:hover { background: var(--kd-primary-hover); }
+.cx-btn-revise:disabled, .cx-btn-revise.is-done { background: var(--kd-success); cursor: default; }
+
+/* 智能审查进行中 */
+.cx-review-progress {
+  position: absolute; inset: 0; background: rgba(255,255,255,.94);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; z-index: 30; font-size: 13px; color: var(--kd-text-secondary);
+}
+.cx-review-progress.is-on { display: flex; }
+.cx-progress-bar { width: 200px; height: 4px; background: var(--kd-divider); border-radius: 2px; overflow: hidden; }
+.cx-progress-bar i { display: block; height: 100%; width: 0; background: var(--kd-primary); }
+.cx-review-progress.is-on .cx-progress-bar i { animation: cxProgress 1.4s ease forwards; }
+@keyframes cxProgress { to { width: 100%; } }
+
+/* 占位面板 */
+.cx-placeholder { padding: 48px 16px; text-align: center; color: var(--kd-text-tertiary); font-size: 13px; line-height: 1.8; }
+.cx-placeholder svg { opacity: .35; margin-bottom: 10px; }
+.cx-placeholder-title { font-size: 14px; color: var(--kd-text-secondary); font-weight: 600; margin-bottom: 4px; }
+
+/* 右侧浮动图标 */
+.cx-float-dock {
+  position: fixed; right: 14px; top: 45%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 12px; z-index: 55;
+}
+.cx-float-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: none; color: #fff;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18); transition: transform .12s;
+}
+.cx-float-btn:hover { transform: scale(1.08); }
+.cx-float-search { background: #2db7f5; }
+.cx-float-help { background: var(--kd-primary); }
+.cx-float-doc { background: #8c5cf6; }
+
+/* 响应式适配：窄屏收窄文档页边距（右栏保持 40%） */
+@media (max-width: 1360px) {
+  .cx-doc-page { padding: 40px 44px; }
+}
+
+</style></head><body><div class="kd-topbar cx-topbar" data-requirement-id="REQ-TOP-01" data-kd-component="topbar"><div class="cx-topbar-left"><span class="cx-logo"><span class="cx-logo-mark">金蝶</span></span><nav class="cx-app-menu"><button type="button" class="cx-app-item cx-app-drop">合同签订<svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cx-app-item">通用合同列表</button><button type="button" class="cx-app-item is-active">通用合同</button></nav></div><div class="cx-topbar-right"><button type="button" class="cx-topbar-icon" title="搜索"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="cx-topbar-icon" title="智能客服"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="currentColor"/></svg></button><button type="button" class="cx-topbar-icon" title="消息"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5a6 6 0 0 0-6 6v3.2L4 16h16l-2-3.3V9.5a6 6 0 0 0-6-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="cx-top-badge">11</span></button><button type="button" class="cx-topbar-coc" title="产品共创">产品共创</button><span class="cx-avatar" title="利">利</span></div></div><div class="kd-shell"><div class="kd-sidebar cx-rail" data-requirement-id="REQ-RAIL-01" data-kd-component="icon-rail"><button type="button" class="cx-rail-btn is-active" title="主页"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 11l8-7 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10v9.5h11V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button type="button" class="cx-rail-btn" title="文档"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 3h8.5l4 4v14h-12.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 9.5h6M9.5 13.5h6M9.5 17.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="cx-rail-btn" title="图表"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M2.5 20h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="cx-rail-btn" title="帮助"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.3 2.2c-.8.3-1 .9-1 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg></button></div><main class="kd-main"><div class="kd-page contract-page"><div class="kd-page-head" data-requirement-id="REQ-PAGE-01"><div><div class="kd-page-title">通用合同 | 采购合同示例</div><span class="kd-tag kd-tag-success" data-kd-component="tag" data-requirement-id="REQ-STATUS-01">履约完成</span></div><div class="kd-page-head-actions"><button class="kd-btn kd-btn-primary" type="button" data-action="notify" data-message="业务操作下拉菜单（原型演示）"  data-kd-component="button" data-requirement-id="REQ-ACT-01">业务操作 ▾</button><span class="cx-menu-wrap"><button type="button" class="kd-btn kd-btn-primary cx-menu-trigger" data-requirement-id="REQ-ACT-02" title="点击体验「智能审查」流程">智能操作<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-dropdown" id="cx-smart-menu"><button type="button" class="cx-dropdown-item cx-dropdown-main" id="cx-mi-review"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="currentColor"/></svg>智能审查</button></div></span><button class="kd-btn kd-btn-primary" type="button" data-action="notify" data-message="审核下拉菜单（原型演示）"  data-kd-component="button" data-requirement-id="REQ-ACT-03">审核 ▾</button><button class="kd-btn kd-btn-primary" type="button" data-action="notify" data-message="业务查询下拉菜单（原型演示）"  data-kd-component="button" data-requirement-id="REQ-ACT-04">业务查询 ▾</button><button class="kd-btn kd-btn-primary" type="button" data-action="notify" data-message="更新表格（原型演示）"  data-kd-component="button" data-requirement-id="REQ-ACT-05">更新表格</button><button class="kd-btn kd-btn-primary" type="button" data-action="notify" data-message="刷新（原型演示）"  data-kd-component="button" data-requirement-id="REQ-ACT-06">刷新</button><button class="kd-btn kd-btn-primary" type="button" data-action="notify" data-message="退出（原型演示）"  data-kd-component="button" data-requirement-id="REQ-ACT-07">退出</button></div></div><div class="cx-split"><section class="cx-editor" data-requirement-id="REQ-EDIT-01" data-kd-component="custom-contract-editor"><div class="cx-doc-menubar" data-requirement-id="REQ-EDIT-02"><button type="button" class="cx-menu-item is-active">开始</button><button type="button" class="cx-menu-item">插入</button><button type="button" class="cx-menu-item">审阅</button><button type="button" class="cx-menu-item">视图</button><button type="button" class="cx-menu-item">页面</button><button type="button" class="cx-menu-item">效率</button><div class="cx-menubar-right"><button type="button" class="cx-mb-icon" title="协同作者"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.4-3.8 4.7-4.8 7.5-4.8s6.1 1 7.5 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="cx-mb-icon cx-mb-ok" title="已自动保存"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.4l2.6 2.6L16 9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="cx-doc-toolbar" data-requirement-id="REQ-EDIT-03"><button type="button" class="cx-tb" title="撤销"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h9.5a6 6 0 0 1 6 6v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="cx-tb" title="重做"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 14l5-5-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 9h-9.5a6 6 0 0 0-6 6v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="cx-tb-sep"></span><button type="button" class="cx-tb-text" title="格式刷">格式刷</button><button type="button" class="cx-tb-text" title="清除格式">清除格式</button><span class="cx-tb-sep"></span><select class="cx-tb-select" title="字体"><option selected>宋体</option><option>黑体</option><option>楷体</option><option>微软雅黑</option></select><select class="cx-tb-select cx-tb-size" title="字号"><option>五号</option><option>小四</option><option>四号</option><option selected>小二</option></select><span class="cx-tb-sep"></span><button type="button" class="cx-tb cx-tb-b" title="加粗">B</button><button type="button" class="cx-tb cx-tb-i" title="斜体">I</button><button type="button" class="cx-tb cx-tb-u" title="下划线">U</button><button type="button" class="cx-tb cx-tb-s" title="删除线">S</button><span class="cx-tb-sep"></span><button type="button" class="cx-tb" title="上标">x²</button><button type="button" class="cx-tb" title="下标">x₂</button><span class="cx-tb-sep"></span><button type="button" class="cx-tb" title="左对齐"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 5h14M3 9.5h9M3 14h14M3 18.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="cx-tb" title="居中"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 5h14M5.5 9.5h9M3 14h14M5.5 18.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="cx-tb" title="右对齐"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 5h14M7 9.5h9M3 14h14M7 18.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="cx-tb" title="两端对齐"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 5h14M3 9.5h14M3 14h14M3 18.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="cx-tb-sep"></span><button type="button" class="cx-tb" title="项目符号"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="11" r="1.5" fill="currentColor"/><circle cx="4" cy="16" r="1.5" fill="currentColor"/><path d="M8 6h9M8 11h9M8 16h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="cx-tb cx-tb-color" title="字体颜色">A<span class="cx-color-bar"></span></button></div><div class="cx-doc-scroll" data-requirement-id="REQ-EDIT-04"><div class="cx-doc-page"><h1 class="cx-doc-title" id="doc-title">采购合同</h1><p class="cx-doc-p">甲方： 环宇智能家电有限公司 （以下简称乙方）</p><p class="cx-doc-p">地址：北京市海淀区</p><p class="cx-doc-p">甲方联系人：张三</p><p class="cx-doc-p">联系电话：18123213213</p><p class="cx-doc-p">甲方邮箱：12312313@qq.com</p><p class="cx-doc-p">乙方： 金蝶软件（中国）有限公司（以下简称甲方）</p><p class="cx-doc-p">地址： 广东省深圳市南山区</p><p class="cx-doc-ellipsis">……（其余合同正文略）</p><h2 class="cx-doc-h2">一、合同金额</h2><p class="cx-doc-p" id="doc-clause-amount">本合同项下的项目费用总计为人民币大写金额壹佰壹拾万（¥小写金额1100000元）。</p><h2 class="cx-doc-h2">二、付款方式</h2><p class="cx-doc-p" id="doc-clause-pay">第一次支付：合同签订后，甲方在收到乙方等额增值税普通发票后十个工作日内，支付合同总额的30%。</p><p class="cx-doc-ellipsis">……（其余合同正文略）</p></div></div><div class="cx-doc-statusbar" data-requirement-id="REQ-EDIT-05"><span>页面: 1/12</span><span>节: 1/1</span><span>行: 1</span><span>列: 1</span><span>字数: 4744</span><span class="cx-zoom"><button type="button" class="cx-zoom-btn" title="缩小">−</button><span class="cx-zoom-val">100%</span><button type="button" class="cx-zoom-btn" title="放大">+</button></span></div></section><aside class="cx-side"><div class="kd-tabs"><button type="button" class="kd-tab" data-tab="tab-contract-info" data-kd-component="tabs" data-requirement-id="REQ-TAB-01">合同信息</button><button type="button" class="kd-tab cx-tab-ai is-active" data-tab="tab-ai-review" data-kd-component="tabs" data-requirement-id="REQ-TAB-02">智能审查</button><button type="button" class="kd-tab" data-tab="tab-qa" data-kd-component="tabs" data-requirement-id="REQ-TAB-03">合同问答</button><button type="button" class="kd-tab" data-tab="tab-clause" data-kd-component="tabs" data-requirement-id="REQ-TAB-04">插入条款</button></div><div class="cx-side-body"><div class="cx-tab-panel" data-tab-panel="tab-contract-info" style="display:none"><div class="kd-card cx-collapse is-open" data-requirement-id="REQ-INFO-01"><div class="kd-card-head"><div class="kd-card-title">基本信息<svg class="cx-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="kd-card-body"><div class="kd-form-grid cols-2"><div class="kd-field" data-kd-component="text" data-requirement-id="REQ-FLD-01"><div class="kd-field-label"><span class="kd-required">*</span>合同编号</div><div class="kd-control"><input type="text" id="fld-contract-no" placeholder="" value="HT-202610-001711-LS"/></div></div><div class="kd-field" data-kd-component="text" data-requirement-id="REQ-FLD-02"><div class="kd-field-label"><span class="kd-required">*</span>合同名称<button type="button" class="cx-locate-btn" data-requirement-id="REQ-LOC-01" title="定位到合同名称在文档中的位置"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="kd-control"><input type="text" id="fld-contract-name" placeholder="" value="采购合同示例"/></div></div><div class="kd-field" data-kd-component="org-selector" data-requirement-id="REQ-FLD-03"><div class="kd-field-label"><span class="kd-required">*</span>所属组织</div><div class="kd-control kd-picker"><input type="text" id="fld-org" placeholder="请选择所属组织" value="环宇国际集团有限公司" readonly/></div></div><div class="kd-field" data-kd-component="org-selector" data-requirement-id="REQ-FLD-04"><div class="kd-field-label"><span class="kd-required">*</span>结算组织</div><div class="kd-control kd-picker"><input type="text" id="fld-settle-org" placeholder="请选择结算组织" value="环宇国际集团有限公司" readonly/></div></div><div class="kd-field" data-kd-component="date" data-requirement-id="REQ-FLD-05"><div class="kd-field-label"><span class="kd-required">*</span>签订日期</div><div class="kd-control kd-picker"><input type="date" id="fld-sign-date" value="2026-10-10"/></div></div><div class="kd-field" data-kd-component="date" data-requirement-id="REQ-FLD-06"><div class="kd-field-label"><span class="kd-required">*</span>起始日期</div><div class="kd-control kd-picker"><input type="date" id="fld-start-date" value="2026-10-01"/></div></div><div class="kd-field" data-kd-component="date" data-requirement-id="REQ-FLD-07"><div class="kd-field-label"><span class="kd-required">*</span>截止日期</div><div class="kd-control kd-picker"><input type="date" id="fld-end-date" value="2027-10-31"/></div></div><div class="kd-field" data-kd-component="select" data-requirement-id="REQ-FLD-08"><div class="kd-field-label">结算币</div><div class="kd-control kd-select"><select id="fld-currency"><option value="">请选择</option><option value="人民币" selected>人民币</option><option value="美元">美元</option><option value="欧元">欧元</option><option value="港元">港元</option><option value="日元">日元</option></select></div></div><div class="kd-field" data-kd-component="number" data-requirement-id="REQ-FLD-09" data-assumption="A-02"><div class="kd-field-label">税率<span class="kd-assumption-badge" title="A-02">假设</span></div><div class="kd-control kd-number"><input type="number" id="fld-tax-rate" placeholder="" value=""/><span class="kd-unit">%</span></div></div></div></div></div></div><div class="cx-tab-panel" data-tab-panel="tab-ai-review" data-requirement-id="REQ-AI-01" data-kd-component="custom-ai-review"><div class="cx-src-row" data-requirement-id="REQ-SRC-01"><span class="cx-review-sum-label">文件来源</span><div class="cx-src-select" id="cx-src-select"><button type="button" class="cx-src-trigger" id="cx-src-trigger" data-requirement-id="REQ-SRC-02" aria-haspopup="listbox" aria-expanded="false"><span class="cx-src-name" id="cx-src-name">采购合同-HT-202610-001711-LS.docx</span><span class="cx-src-dot is-on" id="cx-src-dot"></span><svg class="cx-src-caret" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-src-menu" id="cx-src-menu" data-requirement-id="REQ-SRC-03" role="listbox"><button type="button" class="cx-src-opt is-current" id="cx-src-opt-file1" data-file="file1" role="option"><span class="cx-src-opt-check is-on"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cx-src-opt-dot"></span><span class="cx-src-opt-name">采购合同-HT-202610-001711-LS.docx</span><span class="cx-src-opt-count is-read">9</span></button><button type="button" class="cx-src-opt" id="cx-src-opt-file2" data-file="file2" role="option"><span class="cx-src-opt-check"><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cx-src-opt-dot is-on"></span><span class="cx-src-opt-name">工程类合同（演示）.docx</span><span class="cx-src-opt-count is-red">2</span></button></div></div></div><div class="cx-review-summary" data-requirement-id="REQ-AI-02"><span class="cx-review-sum-label">审查结果</span><span class="cx-badge cx-badge-danger" id="cx-stat-high">高：9</span><span class="cx-badge cx-badge-success" id="cx-stat-pass">通过：11</span><button type="button" class="cx-link-btn" id="cx-expand-all">一键收起<svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="cx-attr-row" data-requirement-id="REQ-RISK-01"><span class="cx-review-sum-label">风险归属</span><span class="cx-attr-tag">法律</span><span class="cx-attr-tag">技术</span><span class="cx-attr-tag">业务</span><span class="cx-attr-tag">财务</span></div><div class="cx-review-list" id="cx-list-file1" data-requirement-id="REQ-AI-03"><div class="cx-cat is-open"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">付款条款审查</span><span class="cx-cat-counts"><em class="is-risk">风险(2)</em><i>|</i><em class="is-pass">通过(1)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-item cx-item-risk" data-requirement-id="REQ-AI-04"><div class="cx-item-head"><span class="cx-item-title is-risk">合同金额大小写一致审查</span><div class="cx-item-pager" data-requirement-id="REQ-AI-08"><button type="button" class="cx-pg-btn" title="上一条">‹</button><span>1/1</span><button type="button" class="cx-pg-btn" title="下一条">›</button></div></div><div class="cx-item-body" data-requirement-id="REQ-AI-05"><div class="cx-kv"><label>关联条款</label><div class="cx-kv-text cx-clause" data-target="doc-clause-amount" title="点击定位到文档中的条款">本合同项下的项目费用总计为人民币大写金额壹佰壹拾万（¥小写金额1100000元）</div></div><div class="cx-kv"><label>风险说明</label><div class="cx-kv-text">合同总金额大写“壹佰壹拾万”与小写1100000元一致，但“壹佰壹拾万”的规范写法应为“壹佰壹拾万元整”，缺少“元整”字样，大写格式不规范。</div></div><div class="cx-kv"><div class="cx-kv-head"><label>建议修订为</label><button type="button" class="cx-btn-revise" data-requirement-id="REQ-AI-07" data-revise="doc-clause-amount" title="将建议修订写入合同正文"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4.5 19.5l1-3.5L15.5 6l3 3L8.5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 8l3 3" stroke="currentColor" stroke-width="1.8"/></svg>一键修订</button></div><div class="cx-kv-text cx-kv-revision">本合同项下的项目费用总计为人民币大写金额壹佰壹拾万元整（¥小写金额1100000元）</div></div></div></div><div class="cx-item cx-item-pass" data-requirement-id="REQ-AI-04"><div class="cx-item-head"><span class="cx-item-title is-pass">预付款比例审查</span><div class="cx-item-pager" data-requirement-id="REQ-AI-08"><button type="button" class="cx-pg-btn" title="上一条">‹</button><span>1/1</span><button type="button" class="cx-pg-btn" title="下一条">›</button></div></div><div class="cx-item-body" data-requirement-id="REQ-AI-06"><div class="cx-kv"><label>关联条款</label><div class="cx-kv-text cx-clause" data-target="doc-clause-pay" title="点击定位到文档中的条款">第一次支付：合同签订后，甲方在收到乙方等额增值税普通发票后十个工作日内，支付合同总额的30%</div></div><div class="cx-kv"><label>判断依据</label><div class="cx-kv-text">预付款比例为30%，未超过30%的上限，符合审查要求。</div></div></div></div><div class="cx-item cx-item-risk" data-requirement-id="REQ-AI-04"><div class="cx-item-head"><span class="cx-item-title is-risk">赔偿金额不超过5万</span><div class="cx-item-pager" data-requirement-id="REQ-AI-08"><button type="button" class="cx-pg-btn" title="上一条">‹</button><span>1/1</span><button type="button" class="cx-pg-btn" title="下一条">›</button></div></div><div class="cx-item-body cx-item-placeholder-body">该审查项明细在截图中未完整可见，此处仅保留占位。</div></div></div></div><div class="cx-cat"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">通用审查</span><span class="cx-cat-counts"><em class="is-risk">风险(1)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-cat-empty">该分类审查项明细截图未提供，展开为占位。</div></div></div><div class="cx-cat"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">税务条款审查</span><span class="cx-cat-counts"><em class="is-risk">风险(4)</em><i>|</i><em class="is-pass">通过(1)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-cat-empty">该分类审查项明细截图未提供，展开为占位。</div></div></div><div class="cx-cat"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">交付承诺条款</span><span class="cx-cat-counts"><em class="is-pass">通过(4)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-cat-empty">该分类审查项明细截图未提供，展开为占位。</div></div></div><div class="cx-cat"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">履约条款</span><span class="cx-cat-counts"><em class="is-risk">风险(2)</em><i>|</i><em class="is-pass">通过(2)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-cat-empty">该分类审查项明细截图未提供，展开为占位。</div></div></div><div class="cx-cat"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">争议解决条款</span><span class="cx-cat-counts"><em class="is-pass">通过(3)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-cat-empty">该分类审查项明细截图未提供，展开为占位。</div></div></div></div><div class="cx-review-list" id="cx-list-file2" data-requirement-id="REQ-SRC-04" style="display:none"><div class="cx-cat is-open"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">付款与验收条款审查</span><span class="cx-cat-counts"><em class="is-risk">风险(2)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-item cx-item-risk"><div class="cx-item-head"><span class="cx-item-title is-risk">付款前提与验收标准冲突</span><div class="cx-item-pager"><button type="button" class="cx-pg-btn" title="上一条">‹</button><span>1/1</span><button type="button" class="cx-pg-btn" title="下一条">›</button></div></div><div class="cx-item-body"><div class="cx-kv"><label>关联条款</label><div class="cx-kv-text">第8条 付款与验收：乙方完成全部交付并通过甲方验收后，甲方于十个工作日内支付合同总额的95%（工程类合同（演示）.docx）</div></div><div class="cx-kv"><label>风险说明</label><div class="cx-kv-text">付款以「通过验收」为前提，但全文未约定验收合格的具体量化标准与判定流程，双方易就验收是否达标产生争议，付款节点存在被长期拖延的风险。</div></div><div class="cx-kv"><div class="cx-kv-head"><label>建议修订为</label><button type="button" class="cx-btn-revise cx-btn-revise-demo" title="附件正文未加载，一键修订为演示"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4.5 19.5l1-3.5L15.5 6l3 3L8.5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 8l3 3" stroke="currentColor" stroke-width="1.8"/></svg>一键修订</button></div><div class="cx-kv-text cx-kv-revision">乙方完成全部交付并通过甲方按附件《验收标准》组织验收后，甲方于十个工作日内支付合同总额的95%；甲方应在收到验收申请后5个工作日内完成验收，逾期未提出书面异议的视为验收合格。</div></div></div></div><div class="cx-item cx-item-risk"><div class="cx-item-head"><span class="cx-item-title is-risk">违约金条款无上限</span><div class="cx-item-pager"><button type="button" class="cx-pg-btn" title="上一条">‹</button><span>1/1</span><button type="button" class="cx-pg-btn" title="下一条">›</button></div></div><div class="cx-item-body"><div class="cx-kv"><label>关联条款</label><div class="cx-kv-text">第12条 违约责任：任何一方违约的，按日向守约方支付合同总额0.5%的违约金（工程类合同（演示）.docx）</div></div><div class="cx-kv"><label>风险说明</label><div class="cx-kv-text">违约金按日计取且未设置上限封顶，履行迟延情形下累计违约金可能远超合同总额，极端情况下将显著放大赔付风险。</div></div><div class="cx-kv"><div class="cx-kv-head"><label>建议修订为</label><button type="button" class="cx-btn-revise cx-btn-revise-demo" title="附件正文未加载，一键修订为演示"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4.5 19.5l1-3.5L15.5 6l3 3L8.5 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 8l3 3" stroke="currentColor" stroke-width="1.8"/></svg>一键修订</button></div><div class="cx-kv-text cx-kv-revision">任何一方违约的，按日向守约方支付合同总额0.5%的违约金，违约金累计以合同总额的10%为上限；超出部分按实际损失另行主张。</div></div></div></div></div></div><div class="cx-cat"><button type="button" class="cx-cat-head"><span class="cx-cat-diamond" aria-hidden="true"></span><span class="cx-cat-name">通用条款审查</span><span class="cx-cat-counts"><em class="is-pass">通过(4)</em></span><svg class="cx-cat-chev" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cx-cat-body"><div class="cx-cat-empty">该分类审查项全部通过，无风险明细。</div></div></div></div><div class="cx-review-progress" id="cx-review-progress"><div class="cx-progress-bar"><i></i></div><div>正在审查合同条款…</div></div></div><div class="cx-tab-panel" data-tab-panel="tab-qa" style="display:none" data-requirement-id="REQ-QA-01" data-kd-component="custom-panel"><div class="cx-placeholder"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.3 2.2c-.8.3-1 .9-1 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg><div class="cx-placeholder-title">合同问答</div><div>截图未提供该页签内容，原型仅保留页签占位。</div></div></div><div class="cx-tab-panel" data-tab-panel="tab-clause" style="display:none" data-requirement-id="REQ-CLAUSE-01" data-kd-component="custom-panel"><div class="cx-placeholder"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6.5 3h8.5l4 4v14h-12.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 9.5h6M9.5 13.5h6M9.5 17.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div class="cx-placeholder-title">插入条款</div><div>截图未提供该页签内容，原型仅保留页签占位。</div></div></div></div></aside></div></div></main></div><div class="cx-float-dock" data-requirement-id="REQ-FLOAT-01" data-kd-component="float-dock"><button type="button" class="cx-float-btn cx-float-search" title="搜索"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="cx-float-btn cx-float-help" title="帮助"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.3 2.2c-.8.3-1 .9-1 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg></button><button type="button" class="cx-float-btn cx-float-doc" title="文档"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.5 3h8.5l4 4v14h-12.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 9.5h6M9.5 13.5h6M9.5 17.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="kd-toast"></div><script>
+/* ============================================================
+ * KDesign 苍穹原型交互行为 — 1.0.0
+ * 原生 JavaScript IIFE，无框架依赖
+ * ============================================================ */
+(function () {
+  "use strict";
+
+  /* ---- Toast ---- */
+  function showToast(message) {
+    var el = document.querySelector(".kd-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "kd-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2200);
+  }
+  window.kdToast = showToast;
+
+  /* ---- Sidebar nav expand/collapse ---- */
+  document.addEventListener("click", function (e) {
+    var item = e.target.closest(".kd-nav-item.has-children");
+    if (!item) return;
+    e.preventDefault();
+    item.classList.toggle("expanded");
+    var children = item.nextElementSibling;
+    if (children && children.classList.contains("kd-nav-children")) {
+      children.classList.toggle("open");
+    }
+  });
+
+  /* ---- Tabs ---- */
+  document.addEventListener("click", function (e) {
+    var tab = e.target.closest(".kd-tab");
+    if (!tab) return;
+    var tabsBar = tab.closest(".kd-tabs");
+    if (!tabsBar) return;
+    var allTabs = tabsBar.querySelectorAll(".kd-tab");
+    allTabs.forEach(function (t) { t.classList.remove("is-active"); });
+    tab.classList.add("is-active");
+    var tabId = tab.getAttribute("data-tab");
+    if (tabId) {
+      var panels = document.querySelectorAll('[data-tab-panel]');
+      panels.forEach(function (p) {
+        if (p.getAttribute("data-tab-panel") === tabId) {
+          p.style.display = "";
+        } else if (p.getAttribute("data-tab-panel")) {
+          p.style.display = "none";
+        }
+      });
+    }
+  });
+
+  /* ---- Pagination ---- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".kd-page-btn");
+    if (!btn || btn.disabled) return;
+    e.preventDefault();
+    var pag = btn.closest(".kd-pagination");
+    if (!pag) return;
+    var allBtns = pag.querySelectorAll(".kd-page-btn");
+    allBtns.forEach(function (b) { b.classList.remove("is-active"); });
+    btn.classList.add("is-active");
+    showToast("已切换到第 " + (btn.textContent.trim()) + " 页（原型演示）");
+  });
+
+  /* ---- Action buttons ---- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-action]");
+    if (!btn || btn.disabled) return;
+    var action = btn.getAttribute("data-action");
+    if (!action) return;
+
+    if (action === "notify") {
+      e.preventDefault();
+      var msg = btn.getAttribute("data-message") || btn.textContent.trim() + "（原型演示）";
+      showToast(msg);
+    } else if (action === "open-dialog") {
+      e.preventDefault();
+      var target = btn.getAttribute("data-target");
+      if (target) {
+        openDialog(target);
+      }
+    } else if (action === "close-dialog") {
+      e.preventDefault();
+      var dlg = btn.closest(".kd-dialog-backdrop");
+      if (dlg) closeDialog(dlg);
+    } else if (action === "link") {
+      var href = btn.getAttribute("data-href") || btn.getAttribute("data-target");
+      if (href) {
+        window.location.href = href;
+      }
+    }
+  });
+
+  /* ---- Query & Reset ---- */
+  document.addEventListener("click", function (e) {
+    var queryBtn = e.target.closest(".kd-btn[data-query]");
+    if (queryBtn) {
+      e.preventDefault();
+      showToast("已按当前条件查询（原型演示）");
+      return;
+    }
+    var resetBtn = e.target.closest(".kd-btn[data-reset]");
+    if (resetBtn) {
+      e.preventDefault();
+      var card = resetBtn.closest(".kd-card");
+      if (card) {
+        card.querySelectorAll("input").forEach(function (inp) {
+          if (inp.type === "checkbox" || inp.type === "radio") {
+            inp.checked = false;
+          } else {
+            inp.value = "";
+          }
+        });
+        card.querySelectorAll("select").forEach(function (sel) {
+          sel.selectedIndex = 0;
+        });
+      }
+      showToast("查询条件已重置（原型演示）");
+      return;
+    }
+  });
+
+  /* ---- Table select-all & batch actions ---- */
+  document.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (cb.tagName !== "INPUT" || cb.type !== "checkbox") return;
+
+    /* select-all checkbox */
+    if (cb.hasAttribute("data-select-all")) {
+      var table = cb.closest("table");
+      if (table) {
+        var rowCbs = table.querySelectorAll('tbody input[type="checkbox"]');
+        rowCbs.forEach(function (rcb) { rcb.checked = cb.checked; });
+      }
+      updateBatchActions();
+      return;
+    }
+
+    /* individual row checkbox */
+    if (cb.closest("table tbody")) {
+      var tbl = cb.closest("table");
+      if (tbl) {
+        var allCb = tbl.querySelector('[data-select-all]');
+        if (allCb) {
+          var rowChecks = tbl.querySelectorAll('tbody input[type="checkbox"]');
+          var checkedCount = 0;
+          rowChecks.forEach(function (rc) { if (rc.checked) checkedCount++; });
+          allCb.checked = rowChecks.length > 0 && checkedCount === rowChecks.length;
+          allCb.indeterminate = checkedCount > 0 && checkedCount < rowChecks.length;
+        }
+      }
+      updateBatchActions();
+    }
+  });
+
+  function updateBatchActions() {
+    var anySelected = document.querySelectorAll('table tbody input[type="checkbox"]:checked').length > 0;
+    document.querySelectorAll('[data-batch-action]').forEach(function (btn) {
+      btn.disabled = !anySelected;
+      if (!anySelected) {
+        btn.classList.add("disabled");
+      } else {
+        btn.classList.remove("disabled");
+      }
+    });
+  }
+
+  /* ---- Dialog: backdrop & Esc ---- */
+  function openDialog(id) {
+    var dlg = document.getElementById(id);
+    if (!dlg) return;
+    dlg.classList.add("open");
+    dlg.style.display = "flex";
+    /* focus first focusable */
+    setTimeout(function () {
+      var focusable = dlg.querySelector("button, [href], input, select, textarea, [tabindex]");
+      if (focusable) focusable.focus();
+    }, 50);
+  }
+
+  function closeDialog(dlg) {
+    if (!dlg) return;
+    dlg.classList.remove("open");
+    dlg.style.display = "";
+  }
+
+  /* backdrop click */
+  document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("kd-dialog-backdrop")) {
+      closeDialog(e.target);
+    }
+  });
+
+  /* dialog close button */
+  document.addEventListener("click", function (e) {
+    var closeBtn = e.target.closest(".kd-dialog-close");
+    if (!closeBtn) return;
+    e.preventDefault();
+    var dlg = closeBtn.closest(".kd-dialog-backdrop");
+    if (dlg) closeDialog(dlg);
+  });
+
+  /* Esc to close top-most dialog */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var openDialogs = document.querySelectorAll(".kd-dialog-backdrop.open");
+      if (openDialogs.length > 0) {
+        closeDialog(openDialogs[openDialogs.length - 1]);
+      }
+    }
+  });
+
+  /* ---- Ensure all buttons have type=button ---- */
+  document.querySelectorAll("button").forEach(function (btn) {
+    if (!btn.hasAttribute("type")) {
+      btn.setAttribute("type", "button");
+    }
+  });
+
+  /* ---- Switch toggle ---- */
+  document.querySelectorAll(".kd-switch input").forEach(function (inp) {
+    inp.addEventListener("change", function () {
+      var label = inp.parentElement.querySelector(".kd-switch-label");
+      if (label) {
+        label.textContent = inp.checked ? "是" : "否";
+      }
+    });
+  });
+
+  /* ---- Upload click ---- */
+  document.addEventListener("click", function (e) {
+    var upload = e.target.closest(".kd-upload");
+    if (upload) {
+      e.preventDefault();
+      showToast("附件上传为原型演示，不会实际上传文件");
+    }
+  });
+
+  /* ---- Picker click ---- */
+  document.addEventListener("click", function (e) {
+    var picker = e.target.closest(".kd-control.kd-picker");
+    if (picker) {
+      e.preventDefault();
+      showToast("选择器为原型演示，不会打开真实选择面板");
+    }
+  });
+})();
+</script><script>
+
+/* ==== 合同云·合同签订 复刻交互 ==== */
+(function () {
+  'use strict';
+  function toast(msg) { if (window.kdToast) window.kdToast(msg); }
+
+  /* 智能操作下拉菜单 */
+  function closeMenus() {
+    document.querySelectorAll('.cx-menu-wrap.open').forEach(function (w) { w.classList.remove('open'); });
+  }
+  document.addEventListener('click', function (e) {
+    var trig = e.target.closest('.cx-menu-trigger');
+    if (trig) {
+      var wrap = trig.closest('.cx-menu-wrap');
+      var wasOpen = wrap.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) wrap.classList.add('open');
+      return;
+    }
+    var mi = e.target.closest('.cx-dropdown-item');
+    if (mi) {
+      closeMenus();
+      if (mi.id === 'cx-mi-review') { startReview(); }
+      else { toast('该菜单项为原型演示'); }
+      return;
+    }
+    if (!e.target.closest('.cx-dropdown')) closeMenus();
+  });
+
+  /* 智能审查流程（页签常驻）：菜单触发为重新审查演示 */
+  var reviewDone = false;
+  function startReview() {
+    if (reviewDone) { switchToAiTab(); return; }
+    var prog = document.getElementById('cx-review-progress');
+    if (prog) { prog.classList.remove('is-on'); void prog.offsetWidth; prog.classList.add('is-on'); }
+    toast('正在对合同全文进行智能审查…');
+    setTimeout(function () {
+      reviewDone = true;
+      if (prog) prog.classList.remove('is-on');
+      var tab = document.querySelector('.kd-tab[data-tab="tab-ai-review"]');
+      if (tab) { tab.style.display = ''; tab.classList.add('cx-tab-in'); }
+      switchToAiTab();
+      toast('智能审查完成：高风险 9 项，通过 11 项');
+    }, 1600);
+  }
+  function switchToAiTab() {
+    var t = document.querySelector('.kd-tab[data-tab="tab-ai-review"]');
+    if (t) t.click();
+  }
+
+  /* 一级分类折叠 */
+  document.addEventListener('click', function (e) {
+    var head = e.target.closest('.cx-cat-head');
+    if (head) {
+      head.closest('.cx-cat').classList.toggle('is-open');
+      updateExpandBtn();
+    }
+  });
+
+  /* 一键展开 / 一键收起 */
+  var expandBtn = document.getElementById('cx-expand-all');
+  function updateExpandBtn() {
+    if (!expandBtn) return;
+    var cats = document.querySelectorAll('.cx-review-list .cx-cat');
+    var anyOpen = false;
+    cats.forEach(function (c) { if (c.classList.contains('is-open')) anyOpen = true; });
+    expandBtn.innerHTML = anyOpen
+      ? '一键收起<svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : '一键展开<svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  if (expandBtn) {
+    expandBtn.addEventListener('click', function () {
+      var cats = document.querySelectorAll('.cx-review-list .cx-cat');
+      var anyOpen = false;
+      cats.forEach(function (c) { if (c.classList.contains('is-open')) anyOpen = true; });
+      cats.forEach(function (c) { c.classList.toggle('is-open', !anyOpen); });
+      updateExpandBtn();
+      toast(anyOpen ? '已收起全部审查分类' : '已展开全部审查分类');
+    });
+  }
+
+  /* 一键修订：把建议文本写入合同正文 */
+  var REVISIONS = {
+    'doc-clause-amount': '本合同项下的项目费用总计为人民币大写金额<strong class="cx-revise-new">壹佰壹拾万元整</strong>（¥小写金额1100000元）。'
+  };
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cx-btn-revise');
+    if (!btn || btn.disabled) return;
+    var key = btn.getAttribute('data-revise');
+    var clause = key ? document.getElementById(key) : null;
+    if (clause && REVISIONS[key]) {
+      clause.innerHTML = REVISIONS[key];
+      flashEl(clause);
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M8 12.4l2.6 2.6L16 9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>已修订';
+      btn.disabled = true;
+      btn.classList.add('is-done');
+      toast('已将建议修订写入合同正文（原型演示）');
+    }
+  });
+
+  /* 关联条款 / 定位图标：滚动到正文并高亮 */
+  function flashEl(el) {
+    el.classList.remove('cx-flash');
+    void el.offsetWidth;
+    el.classList.add('cx-flash');
+  }
+  document.addEventListener('click', function (e) {
+    var clause = e.target.closest('.cx-clause');
+    if (clause) {
+      var t = document.getElementById(clause.getAttribute('data-target'));
+      if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); flashEl(t); return; }
+    }
+    var loc = e.target.closest('.cx-locate-btn');
+    if (loc) {
+      var title = document.getElementById('doc-title');
+      if (title) { title.scrollIntoView({ behavior: 'smooth', block: 'start' }); flashEl(title); }
+      toast('已定位到文档中的合同名称（原型演示）');
+    }
+  });
+
+  /* 基本信息 / 分组折叠 */
+  document.addEventListener('click', function (e) {
+    var head = e.target.closest('.cx-collapse .kd-card-head');
+    if (head) head.closest('.cx-collapse').classList.toggle('is-open');
+  });
+
+  /* 编辑器菜单切换 */
+  document.addEventListener('click', function (e) {
+    var mi = e.target.closest('.cx-doc-menubar .cx-menu-item');
+    if (!mi) return;
+    if (mi.classList.contains('is-active')) return;
+    mi.closest('.cx-doc-menubar').querySelectorAll('.cx-menu-item').forEach(function (m) {
+      m.classList.remove('is-active');
+    });
+    mi.classList.add('is-active');
+    toast('「' + mi.textContent.trim() + '」菜单为原型演示');
+  });
+
+  /* 工具栏 / 分页 / 缩放 / 顶栏轻交互：演示提示 */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.cx-doc-toolbar .cx-tb, .cx-doc-toolbar .cx-tb-text')) {
+      toast('编辑器格式化功能为原型演示'); return;
+    }
+    if (e.target.closest('.cx-pg-btn')) { toast('该审查项共 1 条记录（原型演示）'); return; }
+    if (e.target.closest('.cx-zoom-btn')) { toast('文档缩放为原型演示'); return; }
+    if (e.target.closest('.cx-rail-btn')) { toast('导航入口为原型演示'); return; }
+    if (e.target.closest('.cx-float-btn')) { toast('浮动快捷入口为原型演示'); return; }
+    if (e.target.closest('.cx-mb-icon')) { toast('协同状态为原型演示'); return; }
+  });
+
+  /* 字体 / 字号选择演示 */
+  document.querySelectorAll('.cx-tb-select').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      toast('字体设置「' + sel.value + '」为原型演示');
+    });
+  });
+
+  /* 首载操作提示 */
+  setTimeout(function () {
+    toast('提示：首行「文件来源」可切换审查文件，红点提示其他文件仍有风险');
+  }, 900);
+
+  /* ===== v1.3 文件来源下拉与红点规则（REQ-SRC-01~04） ===== */
+  (function () {
+    var FILES = {
+      file1: { name: '采购合同-HT-202610-001711-LS.docx', high: 9, pass: 11 },
+      file2: { name: '工程类合同（演示）.docx', high: 2, pass: 4 }
+    };
+    var current = 'file1';
+    var viewed = { file1: true };
+    var select = document.getElementById('cx-src-select');
+    var trigger = document.getElementById('cx-src-trigger');
+    var menu = document.getElementById('cx-src-menu');
+    var nameEl = document.getElementById('cx-src-name');
+    var triggerDot = document.getElementById('cx-src-dot');
+    var statHigh = document.getElementById('cx-stat-high');
+    var statPass = document.getElementById('cx-stat-pass');
+    var lists = {
+      file1: document.getElementById('cx-list-file1'),
+      file2: document.getElementById('cx-list-file2')
+    };
+    if (!select || !trigger || !menu) return;
+
+    function isUnread(file) { return !viewed[file] && FILES[file].high > 0; }
+
+    function render() {
+      if (nameEl) nameEl.textContent = FILES[current].name;
+      var otherUnread = false;
+      Object.keys(FILES).forEach(function (f) {
+        if (f !== current && isUnread(f)) otherUnread = true;
+        var opt = document.getElementById('cx-src-opt-' + f);
+        if (!opt) return;
+        var unread = isUnread(f);
+        opt.classList.toggle('is-current', f === current);
+        var check = opt.querySelector('.cx-src-opt-check');
+        var dot = opt.querySelector('.cx-src-opt-dot');
+        var count = opt.querySelector('.cx-src-opt-count');
+        if (check) check.classList.toggle('is-on', f === current);
+        if (dot) dot.classList.toggle('is-on', unread);
+        if (count) {
+          count.textContent = String(FILES[f].high);
+          count.classList.toggle('is-red', unread);
+          count.classList.toggle('is-read', !unread);
+        }
+      });
+      if (triggerDot) triggerDot.classList.toggle('is-on', otherUnread);
+    }
+
+    function openMenu() { select.classList.add('is-open'); trigger.setAttribute('aria-expanded', 'true'); }
+    function closeMenu() { select.classList.remove('is-open'); trigger.setAttribute('aria-expanded', 'false'); }
+
+    function switchFile(file) {
+      if (!FILES[file] || file === current) { closeMenu(); return; }
+      current = file;
+      viewed[file] = true;
+      Object.keys(lists).forEach(function (f) {
+        if (lists[f]) lists[f].style.display = (f === current) ? '' : 'none';
+      });
+      if (statHigh) statHigh.textContent = '高：' + FILES[current].high;
+      if (statPass) statPass.textContent = '通过：' + FILES[current].pass;
+      render();
+      closeMenu();
+      toast('已切换审查文件：' + FILES[current].name + '（高风险 ' + FILES[current].high + ' 项，通过 ' + FILES[current].pass + ' 项）');
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (select.classList.contains('is-open')) closeMenu(); else openMenu();
+    });
+    menu.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var opt = e.target.closest('.cx-src-opt');
+      if (opt) switchFile(opt.getAttribute('data-file'));
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#cx-src-select')) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    /* 附件的「一键修订」：附件正文未加载，演示提示 */
+    document.querySelectorAll('.cx-btn-revise-demo').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toast('演示说明：附件正文未在编辑器中加载，一键修订仅对主合同生效');
+      });
+    });
+
+    render();
+  })();
+})();
+
+</script>
+</body></html>
